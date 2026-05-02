@@ -179,7 +179,7 @@ display:flex;
   padding:12px 10px;
   font-size:15px;
   font-weight:bold;
-  border-radius:20px;
+  border-radius:10px;
   cursor:pointer;
   align-items: center;
    left: 200px;
@@ -226,6 +226,26 @@ display:flex;
   position: relative;
 }
 
+.hero-image::after {
+  content: "";
+  position: absolute;
+  width: 64%;
+  height: 58px;
+  right: 4%;
+  bottom: 5%;
+  border-radius: 50%;
+  background:
+    radial-gradient(ellipse at center,
+      rgba(0, 0, 0, 0.86) 0%,
+      rgba(0, 0, 0, 0.62) 38%,
+      rgba(0, 0, 0, 0.22) 68%,
+      transparent 100%);
+  filter: blur(8px);
+  transform: rotate(-8deg);
+  z-index: 0;
+  pointer-events: none;
+}
+
 .hero-image img {
     padding-right: 0%;
 
@@ -235,6 +255,11 @@ display:flex;
 }
 .hero-image:hover img {
   transform: scale(1.12);
+}
+
+.hero-image:hover::after {
+  transform: rotate(-8deg) scale(1.02);
+  filter: blur(9px);
 }
 
 /* GLOW EFFECT */
@@ -425,6 +450,13 @@ display:flex;
     max-width:420px;
   }
 
+  .hero-image::after {
+    width: 66%;
+    height: 50px;
+    right: 3%;
+    bottom: 6%;
+  }
+
   .glow{
     width:380px;
     height:380px;
@@ -557,6 +589,13 @@ display:flex;
 
   .hero-image img{
     max-width:240px;
+  }
+
+  .hero-image::after {
+    width: 70%;
+    height: 34px;
+    right: 2%;
+    bottom: 8%;
   }
 
   .glow{
